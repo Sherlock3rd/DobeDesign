@@ -1,0 +1,20 @@
+# Independent publishing repositories and browser profiles
+/publish/
+# Local authorization and tool temporary files
+/.cursor/tmp/
+/.cursor/cache/
+/feishu-*auth*.png
+/feishu-doc-read-auth.png
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+token.json
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

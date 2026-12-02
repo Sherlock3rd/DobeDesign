@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>《骑马与砍杀2：霸主》双成长轴拆解</title>
+  <style>
+    :root{--paper:#eee8da;--ink:#211f1b;--muted:#686158;--red:#972f25;--gold:#b98a32;--dark:#141815;--line:#c9bda8;--green:#48614a}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#d8d0c0;color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}a{color:var(--red)}
+    main{width:min(1180px,calc(100% - 28px));margin:auto;background:var(--paper);box-shadow:0 0 60px #0003;min-height:100vh}.pad{padding:clamp(22px,5vw,68px)}
+    .hero{min-height:620px;color:white;display:flex;align-items:flex-end;background:linear-gradient(0deg,#0e120ff2 0,#10151088 58%,#0002),url('assets/bannerlord-8.jpg') center/cover}.hero h1{font:800 clamp(42px,7.4vw,92px)/.98 Georgia,"Microsoft YaHei",serif;margin:.12em 0}.hero p{max-width:820px;font-size:19px;color:#eee3cf}.eyebrow{letter-spacing:.16em;color:#f1c966;font-weight:800}
+    .verdict{border-left:7px solid var(--red);background:#fff8e9;padding:24px 28px;font-size:19px;margin:0 0 42px}.verdict b{color:var(--red)}
+    h2{font:800 clamp(29px,4vw,44px)/1.12 Georgia,"Microsoft YaHei",serif;margin:58px 0 20px}h3{font-size:24px;margin:.25em 0}.muted{color:var(--muted)}
+    .axes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.axis{border:1px solid var(--line);padding:24px;background:#fffaf0}.axis .no{font:900 36px/1 Georgia;color:var(--red)}.axis strong{display:block;font-size:21px;margin:9px 0}.axis small{color:var(--muted)}
+    .flow{display:grid;grid-template-columns:repeat(9,auto);align-items:center;gap:8px;background:var(--dark);color:white;padding:22px;border-radius:8px;overflow:auto}.node{min-width:112px;border:1px solid #ffffff35;padding:14px;text-align:center}.arrow{color:#f1c966;font-size:25px}.node small{display:block;color:#c9c8bf}
+    .split{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}.shot{background:#111;padding:9px;color:#ddd;font-size:12px}.shot img{display:block;width:100%;max-height:430px;object-fit:cover;margin-bottom:8px}
+    table{border-collapse:collapse;width:100%;background:#fffaf0}th,td{border:1px solid var(--line);padding:13px;text-align:left;vertical-align:top}th{background:#242923;color:#f5db9a}.good{color:var(--green);font-weight:800}.bad{color:var(--red);font-weight:800}.tag{display:inline-block;border:1px solid currentColor;border-radius:99px;padding:1px 8px;font-size:12px;margin-right:5px}
+    .compare{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.game{border-top:6px solid var(--gold);background:white;padding:18px}.game img{width:100%;aspect-ratio:16/9;object-fit:cover}.game h3{margin-top:12px}.score{font-weight:900;color:var(--red)}
+    .model{padding:26px;background:#161916;color:white}.formula{font:700 clamp(17px,2.4vw,25px)/1.5 ui-monospace,Consolas,monospace;color:#f0cf7b}.risk{color:#d7d0c3;border-top:1px solid #ffffff30;margin-top:17px;padding-top:17px}.sources li{margin:9px 0}.cutoff{color:var(--muted);font-size:13px}
+    @media(max-width:820px){html,body{width:100%;max-width:100vw;overflow-x:hidden}main,.hero,.pad{width:100%;max-width:100%}.hero{min-height:520px}.hero>div{width:100%;min-width:0;max-width:100%}.hero h1{font-size:36px;white-space:normal}p,div,section,article,h1,h2,h3,.cutoff{overflow-wrap:anywhere;word-break:break-all}.verdict{display:block;width:100%;max-width:100%}.axes,.compare,.split{grid-template-columns:1fr}.axis,.game,.split>*{min-width:0}.flow{grid-template-columns:1fr;max-width:100%}.arrow{transform:rotate(90deg);text-align:center}.pad{padding:28px 18px}.formula{white-space:normal;overflow-wrap:anywhere}table{font-size:13px;display:block;width:100%;max-width:100%;overflow:auto}}
+  </style>
+</head>
+<body><main>
+  <header class="hero pad"><div><div class="eyebrow">DOBE · SYSTEM REFERENCE</div><h1>骑砍2的成长，<br>不是一条等级线。</h1><p>它把“我本人变强”“我的家族变大”“我在政治秩序中获得合法权力”拆成三套相互咬合、但职责不同的成长。</p><div class="cutoff">资料截点：2026-09-09｜事实以 TaleWorlds 官方页面与开发日志为主；未获官方公开说明的精确现行数值不作推断。</div></div></header>
+  <div class="pad">
+    <section class="verdict"><b>核心判断：</b>《骑马与砍杀2：霸主》确实同时有等级和阶层，但不是“等级高就收服低级人物”。角色等级解决战斗能力，家族 Tier 解决组织容量，雇佣兵／封臣／统治者身份解决政治合法性。三轴共同制造“从无名骑手到一国之主”的跃迁。</section>
+
+    <h2>一、三条成长轴分别负责什么</h2>
+    <section class="axes">
+      <article class="axis"><span class="no">01</span><strong>角色等级／技能</strong><p>通过实际使用单手、骑术、贸易、统御等技能成长；技能提高后获得 Perk，技能积累也推动角色升级并获得新的 Focus Point。</p><small>回答：我本人能不能打、带、谈、管。</small></article>
+      <article class="axis"><span class="no">02</span><strong>家族声望／Clan Tier</strong><p>完成任务、赢得战斗、参加竞技等行为为家族积累 Renown。家族升 Tier 后，增加可用队伍、同伴上限和商队等组织容量。</p><small>回答：这个组织有多大、社会是否把我们当回事。</small></article>
+      <article class="axis"><span class="no">03</span><strong>政治身份／指挥权</strong><p>玩家从无名者进入王国体系，成为雇佣兵、封臣，最终可能建立或掌控王国；身份改变参与战争、领地、政策和军团管理的权限。</p><small>回答：我有资格对谁发号施令、参与哪一层决策。</small></article>
+    </section>
+
+    <h2>二、玩家实际经历的权力跃迁</h2>
+    <div class="flow" aria-label="骑砍2权力跃迁流程">
+      <div class="node">个人冒险者<small>自己打、少量随从</small></div><div class="arrow">→</div>
+      <div class="node">家族成名<small>更多同伴与队伍</small></div><div class="arrow">→</div>
+      <div class="node">进入王国<small>战争成为职业</small></div><div class="arrow">→</div>
+      <div class="node">封臣与领主<small>领地、投票、军团</small></div><div class="arrow">→</div>
+      <div class="node">统治者<small>组织他人争夺天下</small></div>
+    </div>
+    <p class="muted">策划拆解：每次跃迁不是给一个新称号，而是让同一场战争中的位置改变——早期你跟着领主打，后来你带一个编队，再后来其他领主带队响应你的军团。</p>
+
+    <h2>三、“收人”其实分成四种，不应混写</h2>
+    <table><thead><tr><th>对象</th><th>进入组织的方式</th><th>主要门槛</th><th>是不是等级压制</th></tr></thead><tbody>
+      <tr><td>普通士兵</td><td>在聚落补充兵员，再沿兵种树培养。</td><td>可招募槽位、经济、关系、队伍容量。</td><td><span class="bad">不是</span>。更像人力资源与养成。</td></tr>
+      <tr><td>同伴</td><td>招募具名角色，分配军需官、侦察兵、医生等职责，或让其独立带队。</td><td>家族 Tier 提供的同伴／队伍容量，以及费用。</td><td><span class="bad">不是</span>。Tier 扩大“能养多少骨干”。</td></tr>
+      <tr><td>俘虏</td><td>战后俘获，再等待其进入可招募状态。</td><td>对象类型、时间、队伍与经济条件。</td><td><span class="bad">不是直接比较</span>。官方公开资料未给出“低于玩家等级即可加入”的规则。</td></tr>
+      <tr><td>贵族／家族</td><td>通过政治、关系、说服和利益让对方转投阵营。</td><td>政治立场、关系、利益与王国局势。</td><td><span class="bad">不是</span>。这是合法性和利益交换。</td></tr>
+    </tbody></table>
+
+    <h2>四、等级和阶层如何互相咬合</h2>
+    <section class="split">
+      <div><p><span class="tag">事实</span>角色能力来自技能使用、Perk 与等级；家族声望来自战斗、任务和竞技；家族 Tier 再扩大同伴、队伍、商队等上限。</p>
+      <p><span class="tag">机制推断</span>它形成的是“能力 → 功绩 → 社会认可 → 组织容量 → 更大事件”的正反馈，而不是两个彼此独立的经验条。</p>
+      <p><span class="tag">玩家体验</span>低等级时的强，是“我能砍倒十个人”；高阶层后的强，是“我不必亲手砍，十个领主带着军队替我打”。</p>
+      <p><span class="tag">关键边界</span>家族 Tier 更接近组织声望阶层，不等同于王国官职；雇佣兵、封臣、统治者则是政治身份。把两者都叫“职级”会丢掉它最重要的双层结构。</p></div>
+      <figure class="shot"><img src="assets/bannerlord-5.jpg" alt="骑马与砍杀2大规模战斗官方商店截图"><figcaption>官方商店截图｜战斗规模是家族与政治成长的最终可视反馈；来源：TaleWorlds / Steam。</figcaption></figure>
+    </section>
+
+    <h2>五、它对 DOBE 最有价值的不是数值，而是职责分工</h2>
+    <table><thead><tr><th>骑砍2</th><th>可对应的 DOBE 候选概念</th><th>负责的体验</th></tr></thead><tbody>
+      <tr><td>角色等级／技能</td><td>玩家战力、车辆／枪械／英雄养成</td><td>我能不能赢、能不能完成更难行动。</td></tr>
+      <tr><td>家族 Tier／声望</td><td>帮派个人声望或分会影响力</td><td>我能带多少人、经营多少岗位、调动多大规模。</td></tr>
+      <tr><td>政治身份</td><td>Prospect、Full Patch、Enforcer 等正式席位</td><td>我有没有资格管理建筑、发起任务、任命下属。</td></tr>
+    </tbody></table>
+    <div class="model"><div class="formula">能打服 = 玩家战力 ≥ 目标战力门槛<br>能收编 = 玩家正式职级 ＞ 目标组织职级<br>能带走 = 当前随行／岗位容量尚有空位</div><p class="risk">这是候选拆法，不是已确认的 DOBE 方案。若把三项合并成一个“帮派等级”，升级会方便但权力跃迁变薄；若三项完全分离，又会产生三条重复养成线。骑砍2真正值得借的是：同一场行为同时给个人成长和组织声望，但两者发放不同权限。</p></div>
+
+    <h2>六、除骑砍2外，最相似的方向</h2>
+    <section class="compare">
+      <article class="game"><img src="assets/dw9e-politics.png" alt="真三国无双8帝国政治界面"><h3>真·三国无双8 帝国</h3><div class="score">匹配度：★★★★★</div><p>官方界面同时显示 Lv、Social Rank、Title 和所属城市。社会阶级从无所属、普通武将／将军，到军师／大将军、君主；阶级决定政治命令和指挥权限。通过散步互动、亲密度和外交招募在野武将或促使敌方武将倒戈。</p><p class="good">比骑砍2更适合直接参考“等级＋官职＋招人”。</p></article>
+      <article class="game"><img src="assets/odyssey-mercenaries.jpg" alt="刺客信条奥德赛佣兵阶梯界面"><h3>刺客信条：奥德赛</h3><div class="score">匹配度：★★★★☆</div><p>角色有等级，佣兵系统另有 Tier 排名。击败竞争者会向上爬梯，也可把被击倒的佣兵招募为船副，使曾经压制你的竞争者转化为资产。</p><p class="bad">Tier 是竞争排名，不是正式组织官职。</p></article>
+      <article class="game"><img src="assets/shadow-of-war-army.jpg" alt="战争之影支配兽人界面"><h3>中土世界：战争之影</h3><div class="score">匹配度：★★★★☆</div><p>兽人同时有数值等级与队长、酋长、霸主等组织位置；等级高于主角时不能支配，降级或等主角升级后才可收编，再任命到军队位置。</p><p class="bad">目标侧双轴完整，但主角自身没有同构的社会职级线。</p></article>
+    </section>
+
+    <h2>七、横向结论</h2>
+    <table><thead><tr><th>想研究什么</th><th>优先看</th><th>原因</th></tr></thead><tbody>
+      <tr><td>从无名者到领袖的长期扩张</td><td>骑砍2</td><td>个人、家族、王国三层共同成长，规模反馈最强。</td></tr>
+      <tr><td>等级、官职、招人同时出现在一套界面和循环</td><td>真·三国无双8 帝国</td><td>三条信息并列可见，社会阶级直接改变命令权限。</td></tr>
+      <tr><td>打败排行榜上位者并收为己用</td><td>刺客信条：奥德赛</td><td>竞争、追猎、击倒、任命船副的转化链最清楚。</td></tr>
+      <tr><td>只能收服等级低于自己的组织成员</td><td>战争之影</td><td>等级门槛最硬，敌人转化为军队职位。</td></tr>
+    </tbody></table>
+
+    <footer class="sources"><h2>资料来源</h2><ol>
+      <li><a href="https://www.taleworlds.com/en/Games/Bannerlord/Blog/74">TaleWorlds：Character Development（技能、Perk、角色等级）</a></li>
+      <li><a href="https://www.taleworlds.com/en/Games/Bannerlord/Blog/119">TaleWorlds：Renown（家族声望、Clan Tier 与组织容量）</a></li>
+      <li><a href="https://www.taleworlds.com/en/Games/Bannerlord/Blog/80">TaleWorlds：Kingdom Screen（王国、领地、政策、军团）</a></li>
+      <li><a href="https://www.taleworlds.com/en/Games/Bannerlord/Blog/114">TaleWorlds：Order of Battle（资历、声望、权力与指挥权）</a></li>
+      <li><a href="https://store.steampowered.com/app/261550/">Steam 官方商店页：Mount &amp; Blade II: Bannerlord（宣传图与截图）</a></li>
+      <li><a href="https://www.koeitecmoeurope.com/manual/dw9e/en/3100.html">《真·三国无双8 帝国》官方手册：政治界面</a></li>
+      <li><a href="https://www.koeitecmoeurope.com/manual/dw9e/en/4200.html">《真·三国无双8 帝国》官方手册：社会阶级与称号</a></li>
+      <li><a href="https://www.koeitecmoeurope.com/manual/dw9e/en/4300.html">《真·三国无双8 帝国》官方手册：互动与招募</a></li>
+      <li><a href="https://www.ubisoft.com/en-us/game/assassins-creed/news/2rmIJsZYbLUR8hAQwPzoKi/the-game-system-of-assassins-creed-odyssey">Ubisoft：《刺客信条：奥德赛》佣兵系统</a></li>
+      <li><a href="https://wbgamessupport.wbgames.com/hc/en-us/articles/360002000607-Middle-Earth-Shadow-of-War-Starter-Guide">WB Games：《战争之影》队长支配等级规则</a></li>
+    </ol></footer>
+  </div>
+</main></body></html>

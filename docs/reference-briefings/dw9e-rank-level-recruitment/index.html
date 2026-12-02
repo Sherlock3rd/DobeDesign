@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>职级扩张、区域开放与收人机制｜游戏参考简报</title>
+  <style>
+    :root{
+      --paper:#f4efe2;--paper-2:#ebe3d1;--ink:#17221f;--muted:#68716c;--line:#cfc5ae;
+      --night:#111a18;--green:#3e725d;--jade:#7fc29f;--gold:#d79b42;--red:#a84f3d;--blue:#4b7c9d;
+      --pokemon:#557ec2;--dw:#9f4939;--taiko:#887137;--shadow:0 16px 38px #17221f1a;
+    }
+    *{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:hidden}body{margin:0;overflow-x:hidden;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}a{color:inherit}.wrap{width:min(1180px,calc(100% - 34px));margin:auto}.eyebrow{font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+    .topbar{position:sticky;top:0;z-index:10;background:#111a18ec;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff18}.topbar .wrap{height:58px;display:flex;align-items:center;gap:24px}.brand{color:#fff;font-weight:900;margin-right:auto}.nav{display:flex;gap:18px;color:#cfdad5;font-size:13px}.nav a{text-decoration:none}.nav a:hover{color:#fff}
+    .hero{position:relative;overflow:hidden;background:var(--night);color:#fff;padding:88px 0 68px}.hero:after{content:"";position:absolute;width:520px;height:520px;border:86px solid #d79b4218;border-radius:50%;right:-180px;top:-190px}.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}.hero-grid>*{min-width:0}.hero h1{font-size:clamp(42px,6.4vw,82px);line-height:1.03;letter-spacing:-.045em;margin:12px 0 22px}.hero .lead{font-size:19px;color:#c7d3ce;max-width:720px;overflow-wrap:anywhere}.hero .lead strong{color:#fff}.hero-diagram{display:grid;gap:10px;min-width:0}.hero-node{padding:16px 18px;border:1px solid #ffffff24;background:#ffffff0c;border-radius:14px;display:flex;gap:14px;align-items:center;min-width:0}.hero-node b{font-size:20px}.hero-node span{color:#b9c8c2;font-size:13px}.hero-node i{width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#111;font-style:normal;font-weight:900}.hero-arrow{text-align:center;color:var(--gold);font-size:24px;height:18px;line-height:18px}.cutoff{margin-top:28px;font-size:12px;color:#93a39c}
+    section.block{padding:72px 0}.section-head{display:flex;align-items:end;gap:30px;margin-bottom:28px}.section-head h2{font-size:clamp(30px,4vw,50px);line-height:1.08;margin:5px 0 0;letter-spacing:-.03em}.section-head p{max-width:560px;margin-left:auto;color:var(--muted)}
+    .trinity{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.type-card{position:relative;min-height:315px;padding:26px;border:1px solid var(--line);background:#fff9;border-radius:20px;box-shadow:var(--shadow);overflow:hidden}.type-card:before{content:"";position:absolute;inset:0 0 auto;height:7px;background:var(--tone)}.type-card .num{font:900 66px/1 Georgia,serif;color:color-mix(in srgb,var(--tone) 22%,transparent)}.type-card h3{font-size:25px;margin:4px 0}.type-card .verb{display:inline-block;background:var(--tone);color:#fff;border-radius:99px;padding:4px 10px;font-weight:900;font-size:12px}.type-card p{color:var(--muted)}.type-card strong{color:var(--ink)}
+    .game{border-top:1px solid var(--line)}.game-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:start}.game-grid>*{min-width:0}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}.shot{margin:0;min-width:0;border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}.shot.wide{grid-column:1/-1}.shot img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.shot figcaption{padding:10px 12px;color:var(--muted);font-size:11px;overflow-wrap:anywhere}.shot figcaption a{font-weight:800}.facttag,.plannertag,.unknowntag{display:inline-block;margin-right:5px;border-radius:4px;padding:1px 6px;font-weight:900;font-size:11px}.facttag{background:#d6eadf;color:#28543f}.plannertag{background:#f1dfb9;color:#785313}.unknowntag{background:#ecd1cb;color:#773428}
+    .game-copy h3{font-size:34px;margin:0 0 8px}.thesis{font-size:20px;font-weight:800;border-left:5px solid var(--tone);padding:12px 16px;background:#fff8}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0}.flow .cell{position:relative;text-align:center;border:1px solid var(--line);border-radius:12px;padding:14px 9px;background:#fff}.flow .cell:not(:last-child):after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);z-index:2;width:18px;color:var(--tone);font-weight:900}.flow small{display:block;color:var(--muted)}
+    .rankline{display:flex;align-items:stretch;gap:5px;margin:18px 0}.rank{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 7px;text-align:center}.rank b{display:block;font-size:14px}.rank span{font-size:11px;color:var(--muted)}.rank.hot{background:var(--tone);color:#fff;border-color:transparent}.rank.hot span{color:#fff9}.rank-arrow{align-self:center;color:var(--tone);font-weight:900}
+    .levelbar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));min-width:0;border-radius:12px;overflow:hidden;border:1px solid #6a84b6}.levelbar div{min-width:0;padding:10px 2px;text-align:center;color:#fff;background:color-mix(in srgb,var(--pokemon) calc(42% + var(--i)*7%),#17223c);border-right:1px solid #ffffff33}.levelbar b,.levelbar span{display:block}.levelbar span{font-size:11px;color:#e2e8f7}
+    .taiko-table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0 6px;font-size:13px}.taiko-table td{padding:11px;overflow-wrap:anywhere;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.taiko-table td:first-child{width:23%;font-weight:900;border-left:5px solid var(--taiko);border-radius:8px 0 0 8px}.taiko-table td:nth-child(2){width:30%}.taiko-table td:last-child{border-right:1px solid var(--line);border-radius:0 8px 8px 0}.unlock{color:#684f13;font-weight:800}
+    .compare{background:var(--night);color:#fff}.compare .section-head p{color:#aebdb7}.matrix{overflow:auto;border:1px solid #ffffff20;border-radius:18px}.matrix table{border-collapse:collapse;min-width:850px;width:100%}.matrix th,.matrix td{padding:16px;border-bottom:1px solid #ffffff18;border-right:1px solid #ffffff12;text-align:left;vertical-align:top}.matrix th{background:#ffffff0b;color:#dfe9e4}.matrix td:first-child{color:#9cafaa;font-size:13px}.best{color:#ffe0a5;font-weight:900}
+    .synthesis{display:grid;grid-template-columns:1fr 1fr;gap:20px}.logic{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}.logic h3{margin-top:0}.gate{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}.gate:last-child{border:0}.gate i{font-style:normal;background:var(--ink);color:#fff;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;font-weight:900}.gate b{display:block}.gate span{color:var(--muted);font-size:13px}.warning{border-left:5px solid var(--red);background:#f4e5e0;padding:17px 19px;border-radius:0 12px 12px 0}.original{font-size:11px;color:var(--muted);margin-top:10px}
+    footer{padding:60px 0 80px;background:#e7deca;border-top:1px solid var(--line)}footer h2{margin-top:0}.sources{columns:2;column-gap:44px}.sources li{break-inside:avoid;margin:0 0 10px;color:#47504c}.sources a{font-weight:750}.footnote{font-size:12px;color:var(--muted);margin-top:26px}
+    @media(max-width:900px){.nav{display:none}.hero-grid,.game-grid,.synthesis{grid-template-columns:1fr}.trinity{grid-template-columns:1fr}.gallery{order:2}.section-head{display:block}.section-head p{margin-left:0}.flow{grid-template-columns:1fr}.flow .cell:not(:last-child):after{content:"↓";right:auto;left:50%;top:auto;bottom:-18px}.rankline{overflow:auto;padding-bottom:8px}.rank{min-width:116px}.sources{columns:1}.hero{padding-top:58px}}
+    @media print{
+      @page{size:A4;margin:10mm}
+      *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      html,body{overflow:visible;background:var(--paper)}
+      .topbar{display:none}
+      .wrap{width:100%;max-width:none}
+      .hero{min-height:calc(297mm - 20mm);padding:24mm 10mm;break-after:page}
+      .hero-grid{grid-template-columns:1fr 1fr;gap:12mm}
+      section.block{padding:16mm 0}
+      .section-head{break-after:avoid}.type-card,.shot,.logic,.taiko-table tr{break-inside:avoid}
+      .trinity{grid-template-columns:repeat(3,1fr);gap:4mm}.type-card{min-height:0;padding:7mm;box-shadow:none}
+      .game{break-before:page}.game-grid{grid-template-columns:1fr;gap:8mm}.gallery{order:2}
+      .flow{gap:2mm}.flow .cell{padding:3mm 1.5mm}
+      .rankline{overflow:visible}.rank{min-width:0}
+      .matrix{overflow:visible}.matrix table{min-width:0;table-layout:fixed;font-size:10px}.matrix th,.matrix td{padding:7px;overflow-wrap:anywhere}
+      .compare{break-before:page}.compare section{break-inside:avoid}.compare + .block{break-before:page}
+      footer{break-before:page;padding:16mm 0}.sources{columns:2}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="wrap"><div class="brand">DOBE / GAME REFERENCE</div><nav class="nav"><a href="#overview">三种原型</a><a href="#arceus">宝可梦</a><a href="#dw9">真三8</a><a href="#taiko">太阁</a><a href="#compare">对照</a><a href="#sources">来源</a></nav></div></header>
+
+  <main>
+    <section class="hero"><div class="wrap hero-grid">
+      <div><div class="eyebrow">职级 × 地图 × 收人</div><h1>升级以后，<br>世界开始服从你。</h1><p class="lead">这不是一条单纯的数值成长线，而是<strong>身份晋升扩大世界边界，新边界里出现新的对象，玩家获得收服与管理资格</strong>。</p><div class="cutoff">资料截点：2026-09-09 · 事实、策划拆解与未知项分层标注</div></div>
+      <div class="hero-diagram" aria-label="原创机制示意图">
+        <div class="hero-node"><i>1</i><div><b>身份晋升</b><br><span>我在组织中的权力改变</span></div></div><div class="hero-arrow">↓</div>
+        <div class="hero-node"><i>2</i><div><b>边界扩大</b><br><span>区域、领土或管辖范围改变</span></div></div><div class="hero-arrow">↓</div>
+        <div class="hero-node"><i>3</i><div><b>对象池升级</b><br><span>更高阶角色进入可接触范围</span></div></div><div class="hero-arrow">↓</div>
+        <div class="hero-node"><i>4</i><div><b>收服与管理</b><br><span>从环境单位变成组织资产</span></div></div>
+        <div class="original">原创机制示意图</div>
+      </div>
+    </div></section>
+
+    <section id="overview" class="block"><div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">ONE-SCREEN VERDICT</div><h2>不是一款游戏，<br>而是三种“扩张”。</h2></div><p>《阿尔宙斯》负责直接开图，《真三8帝国》负责权力驱动扩图，《太阁V DX》负责从收一个人走向管理一套组织。</p></div>
+      <div class="trinity">
+        <article class="type-card" style="--tone:var(--pokemon)"><div class="num">01</div><span class="verb">直接开图</span><h3>宝可梦：资格扩张</h3><p><strong>Rank → 新区域 → 更高等级对象 → 捕获并稳定指挥。</strong></p><p>最接近“升阶后去新区收服新区怪”的完整闭环。</p></article>
+        <article class="type-card" style="--tone:var(--dw)"><div class="num">02</div><span class="verb">间接扩图</span><h3>真三8：权力扩张</h3><p><strong>地位 → 战争决策权 → 领土 → 新城市与武将池。</strong></p><p>地图不是系统发放，而是玩家拥有权力后亲手打下来。</p></article>
+        <article class="type-card" style="--tone:var(--taiko)"><div class="num">03</div><span class="verb">扩大管辖</span><h3>太阁：组织扩张</h3><p><strong>身份 → 陪臣 → 提拔属下 → 一城、多城与全势力。</strong></p><p>最适合参考人类角色如何从认识、招募走向组织化管理。</p></article>
+      </div>
+    </div></section>
+
+    <section id="arceus" class="block game" style="--tone:var(--pokemon)"><div class="wrap game-grid">
+      <div class="gallery">
+        <figure class="shot wide"><img src="assets/arceus-area.jpg" alt="宝可梦传说阿尔宙斯开放区域探索画面"><figcaption>官方区域探索画面 · <a href="https://legends.arceus.pokemon.com/en-gb/gameplay/">Pokémon Legends: Arceus 官网</a></figcaption></figure>
+        <figure class="shot"><img src="assets/arceus-catch.jpg" alt="玩家在野外投掷精灵球捕捉宝可梦"><figcaption>官方捕获画面 · 同上</figcaption></figure>
+        <figure class="shot"><img src="assets/arceus-pokedex.jpg" alt="宝可梦图鉴研究画面"><figcaption>官方图鉴研究画面 · 同上</figcaption></figure>
+      </div>
+      <div class="game-copy"><div class="eyebrow">01 / DIRECT UNLOCK</div><h3>《宝可梦传说 阿尔宙斯》</h3><div class="thesis">职级直接规定：你能去哪，以及多强的对象会听你的。</div>
+        <p><span class="facttag">已确认事实</span>完成图鉴研究任务，提高银河队团员星级，会开放更多调查区域。星级同时提高宝可梦服从等级上限。</p>
+        <div class="flow"><div class="cell"><b>完成研究</b><small>图鉴任务</small></div><div class="cell"><b>团员升星</b><small>组织职级</small></div><div class="cell"><b>开放区域</b><small>新生态与对象池</small></div><div class="cell"><b>捕获 / 指挥</b><small>等级上限扩大</small></div></div>
+        <div class="levelbar" aria-label="星级与服从等级"><div style="--i:0"><b>0★</b><span>Lv.10</span></div><div style="--i:1"><b>1★</b><span>Lv.20</span></div><div style="--i:2"><b>2★</b><span>Lv.30</span></div><div style="--i:3"><b>3★</b><span>Lv.40</span></div><div style="--i:4"><b>4★</b><span>Lv.50</span></div><div style="--i:5"><b>5★</b><span>Lv.65</span></div><div style="--i:6"><b>6★</b><span>Lv.80</span></div><div style="--i:7"><b>7★</b><span>Lv.100</span></div></div>
+        <p><span class="plannertag">策划拆解</span>这套系统把“职级”翻译成一个玩家能看懂的边界：新地图、新物种与新的可控等级同时到来。晋升不是领奖，而是获得探索和驾驭世界的新资格。</p>
+        <p><span class="unknowntag">边界</span>主角自身没有传统战斗 Lv.；服从等级表采用非官方资料库交叉核对，官方页面只明确说明升阶与新区域开放。</p>
+      </div>
+    </div></section>
+
+    <section id="dw9" class="block game" style="--tone:var(--dw)"><div class="wrap game-grid">
+      <div class="game-copy"><div class="eyebrow">02 / POWER-DRIVEN EXPANSION</div><h3>《真・三国无双8 Empires》</h3><div class="thesis">职级不发地图；职级发给玩家“决定地图怎么变”的权力。</div>
+        <p><span class="facttag">已确认事实</span>等级、地位、称号与隶属都市在同一人物信息区出现，但分工不同。评定目标产出的功绩可提高等级或地位；地位再决定提案、侵攻和势力战略等权限。</p>
+        <div class="rankline"><div class="rank"><b>在野</b><span>自由结交</span></div><div class="rank-arrow">›</div><div class="rank"><b>普通</b><span>参与目标</span></div><div class="rank-arrow">›</div><div class="rank"><b>将军</b><span>提出目标</span></div><div class="rank-arrow">›</div><div class="rank hot"><b>军师 / 大将军</b><span>指挥侵攻</span></div><div class="rank-arrow">›</div><div class="rank hot"><b>君主</b><span>决定战略</span></div></div>
+        <div class="flow"><div class="cell"><b>地位提升</b><small>权力扩大</small></div><div class="cell"><b>决定侵攻</b><small>选择新方向</small></div><div class="cell"><b>领土扩大</b><small>己方都市增加</small></div><div class="cell"><b>武将池扩大</b><small>起用 / 挖角</small></div></div>
+        <p><span class="facttag">已确认事实</span>出仕后只能在己方势力都市散步；默认只能命令比自己地位低的武将，但足够信赖允许越级命令。招募主要读取友好度、阵营与政略入口，不读取双方等级差。</p>
+        <p><span class="plannertag">策划拆解</span>最有价值的是“硬权限 + 软关系”：地位决定制度上能不能管，关系允许个别人物破格。它提供的是权力成长，不是等级压制收服。</p>
+        <p><span class="unknowntag">官方未说明</span>公开手册没有列出“每个地位 × 每条政略指令”的完整矩阵，也没有证明 Lv. 是晋升地位的硬前置。</p>
+      </div>
+      <div class="gallery">
+        <figure class="shot wide"><img src="assets/dw9e-politics.png" alt="真三国无双8帝国政略界面同时显示等级地位称号"><figcaption>官方系统画面：Lv.、地位、称号同屏 · <a href="https://www.gamecity.com.tw/manual/smusou8e/sc/3100.html">官方手册</a></figcaption></figure>
+        <figure class="shot wide"><img src="assets/dw9e-stroll.png" alt="真三国无双8帝国散步城市画面"><figcaption>官方散步画面：在所属都市接触武将 · <a href="https://www.gamecity.com.tw/manual/smusou8e/sc/4300.html">官方手册</a></figcaption></figure>
+      </div>
+    </div></section>
+
+    <section id="taiko" class="block game" style="--tone:var(--taiko)"><div class="wrap game-grid">
+      <div class="gallery">
+        <figure class="shot wide"><img src="assets/taiko-promo.png" alt="太阁立志传V DX人物交互官方画面"><figcaption>官方宣传画面：浪人交往与人物行动 · <a href="https://www.gamecity.com.tw/taikou5dx/">《太阁立志传V DX》官网</a></figcaption></figure>
+        <figure class="shot"><img src="assets/taiko-rank.png" alt="太阁立志传V DX家老身份人物宅邸界面"><figcaption>官方手册画面：身份“家老” · <a href="https://www.gamecity.com.tw/manual/taikou5dx/sc/4200.html">武士身份</a></figcaption></figure>
+        <figure class="shot"><img src="assets/taiko-castle.png" alt="太阁立志传V DX城主评定间界面"><figcaption>官方手册画面：城主“评定间” · <a href="https://www.gamecity.com.tw/manual/taikou5dx/sc/5130.html">城主～国主篇</a></figcaption></figure>
+      </div>
+      <div class="game-copy"><div class="eyebrow">03 / ORGANIZATION EXPANSION</div><h3>《太阁立志传V DX》</h3><div class="thesis">升职以后，不只多一个跟班；而是逐渐拥有一套可以提拔和派遣的组织。</div>
+        <p><span class="facttag">已确认事实</span>游戏没有统一角色 Lv.。五项能力与16项技能承担个人成长，技能最高4级；技能帮助完成主命，主命成果转化为功勋，功勋推动身份晋升。</p>
+        <table class="taiko-table" aria-label="太阁武士身份与解锁"><tbody>
+          <tr><td>足轻组头</td><td>0功勋 / 1500兵</td><td>基础主命与修业</td></tr>
+          <tr><td>足轻大将</td><td>200功勋 / 2000兵</td><td class="unlock">首次拥有直属陪臣</td></tr>
+          <tr><td>部将</td><td>1400功勋 / 3000兵</td><td>外交等重要主命</td></tr>
+          <tr><td>家老</td><td>3000功勋 / 4000兵</td><td>直臣最高位；城主候选</td></tr>
+          <tr><td>城主</td><td>从家老任命</td><td class="unlock">评定、派遣、提拔属下、管理一城</td></tr>
+          <tr><td>国主</td><td>由主君任命</td><td class="unlock">管理多城、调配城间资源</td></tr>
+          <tr><td>大名</td><td>继承 / 独立</td><td>全势力外交、战争与高层人事</td></tr>
+        </tbody></table>
+        <div class="flow"><div class="cell"><b>职级资格</b><small>能不能收</small></div><div class="cell"><b>人物亲密度</b><small>收不收得到</small></div><div class="cell"><b>个人俸禄</b><small>养得起多少</small></div><div class="cell"><b>属下晋升</b><small>能派什么任务</small></div></div>
+        <p><span class="plannertag">策划拆解</span>它比真三8更接近“升职后收小弟”：足轻大将是第一次组织质变；城主是第二次质变，从拥有部下变成设计部下分工；国主则把组织能力投射到多座城。</p>
+        <p><span class="unknowntag">边界</span>大地图整体可旅行，身份扩大的是可支配的人、命令与据点，不是硬性开放地理区域；招募也不读取双方等级差。</p>
+      </div>
+    </div></section>
+
+    <section id="compare" class="block compare"><div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">COMPARISON</div><h2>三款游戏，<br>各自解决一段。</h2></div><p>把“地图开放、权力晋升、组织收人”拆开看，比强行寻找一款完全相同的游戏更可靠。</p></div>
+      <div class="matrix"><table><thead><tr><th>比较维度</th><th>阿尔宙斯</th><th>真三8帝国</th><th>太阁V DX</th></tr></thead><tbody>
+        <tr><td>个人成长</td><td>宝可梦等级</td><td>角色 Lv.</td><td>五维 + 技能0～4</td></tr>
+        <tr><td>组织职级</td><td>调查队星级</td><td>社会地位</td><td>武士身份</td></tr>
+        <tr><td>职级扩大什么</td><td class="best">区域 + 服从等级上限</td><td class="best">提案、侵攻、战略权</td><td class="best">陪臣、命令、一城到多城</td></tr>
+        <tr><td>新区域出现方式</td><td>职级直接开放</td><td>通过战争间接占领</td><td>地图可走；管辖据点逐级增加</td></tr>
+        <tr><td>收服判定</td><td>捕获条件 + 服从上限</td><td>友好度 + 阵营 + 政略入口</td><td>职级资格 + 亲密度 + 俸禄</td></tr>
+        <tr><td>最值得借</td><td>“升阶开新区收新怪”闭环</td><td>“升官后决定打哪里”</td><td>“升职后收人并提拔人”</td></tr>
+      </tbody></table></div>
+    </div></section>
+
+    <section class="block"><div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">SYNTHESIS</div><h2>组合之后，<br>才是完整体验。</h2></div><p>以下是从参考中抽出的候选结构，不是已经确认的 DOBE 设计。</p></div>
+      <div class="synthesis">
+        <div class="logic"><h3>候选机制链</h3>
+          <div class="gate"><i>1</i><div><b>个人等级</b><span>决定能否处理目标</span></div></div>
+          <div class="gate"><i>2</i><div><b>组织职级</b><span>决定区域、招募权与管理容量</span></div></div>
+          <div class="gate"><i>3</i><div><b>目标等级</b><span>形成明确的控制上限</span></div></div>
+          <div class="gate"><i>4</i><div><b>人物关系</b><span>允许少量破格与例外</span></div></div>
+          <div class="gate"><i>5</i><div><b>资源容量</b><span>决定实际养得起多少部下</span></div></div>
+          <div class="original">原创机制示意图</div>
+        </div>
+        <div class="logic"><h3>体验语言</h3>
+          <p><b>升级前：</b>“我看得见他，但现在还压不住，也没有资格把他纳入组织。”</p>
+          <p><b>晋升时：</b>“新区、可管理等级和直属名额同时发生可见变化。”</p>
+          <p><b>晋升后：</b>“曾经不可控的区域人物，现在可以被接触、压制、招募并安排岗位。”</p>
+          <div class="warning"><b>关键风险：</b>如果职级、等级、关系全部只是成功率加成，玩家不会感到身份变化。至少要有一项明确的权限跳变：新区域、新对象等级、新直属名额或新命令类型。</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="sources"><div class="wrap"><h2>资料来源</h2><ol class="sources">
+    <li><a href="https://legends.arceus.pokemon.com/en-gb/gameplay/">Pokémon Legends: Arceus 官方玩法页</a>：研究、升阶与区域开放。</li>
+    <li><a href="https://bulbapedia.bulbagarden.net/wiki/Star_rank">Bulbapedia：Star rank</a>：服从等级表，非官方资料库。</li>
+    <li><a href="https://www.gamecity.com.tw/manual/smusou8e/sc/3100.html">真三8帝国官方手册：政略界面</a>。</li>
+    <li><a href="https://www.gamecity.com.tw/manual/smusou8e/sc/4100.html">真三8帝国官方手册：评定</a>。</li>
+    <li><a href="https://www.gamecity.com.tw/manual/smusou8e/sc/4200.html">真三8帝国官方手册：政略、地位与晋升</a>。</li>
+    <li><a href="https://www.gamecity.com.tw/manual/smusou8e/sc/4300.html">真三8帝国官方手册：散步与友好度</a>。</li>
+    <li><a href="https://www.koeitecmoeurope.com/news/build-a-strong-nation-through-the-politics-system-in-dynasty-warriors-9-empires-hitting-europe-february-15-2022/">光荣特库摩：政治系统介绍</a>：职级命令与信赖例外。</li>
+    <li><a href="https://www.gamecity.com.tw/manual/taikou5dx/sc/3300.html">太阁V DX官方手册：能力与技能</a>。</li>
+    <li><a href="https://www.gamecity.com.tw/manual/taikou5dx/sc/4200.html">太阁V DX官方手册：武士身份</a>。</li>
+    <li><a href="https://www.gamecity.com.tw/manual/taikou5dx/sc/5100.html">太阁V DX官方手册：足轻组头～家老</a>。</li>
+    <li><a href="https://www.gamecity.com.tw/manual/taikou5dx/sc/5130.html">太阁V DX官方手册：城主～国主</a>。</li>
+    <li><a href="https://www.gamecity.com.tw/manual/taikou5dx/sc/5160.html">太阁V DX官方手册：大名</a>。</li>
+  </ol><div class="footnote">页面内游戏画面均来自对应官方站点并在图片旁标注来源；流程图、三原型卡片和候选机制链为本简报原创解释性图示。</div></div></footer>
+</body>
+</html>

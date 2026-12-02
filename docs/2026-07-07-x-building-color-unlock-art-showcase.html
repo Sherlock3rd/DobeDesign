@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X 玩法推进期建筑换色与解锁状态美术预留方案</title>
+  <style>
+    :root {
+      --paper: #f7efe1;
+      --ink: #2a211b;
+      --muted: #796b5d;
+      --line: #2a211b;
+      --card: #fff9ed;
+      --green: #2f9f73;
+      --green-dark: #16634a;
+      --neutral: #b49363;
+      --enemy: #c84432;
+      --enemy-dark: #51231f;
+      --blue: #2d88c8;
+      --yellow: #f3c95b;
+      --grey: #918b82;
+      --shadow: 8px 8px 0 rgba(42, 33, 27, .18);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(243, 201, 91, .22), transparent 24rem),
+        radial-gradient(circle at 90% 15%, rgba(200, 68, 50, .14), transparent 20rem),
+        linear-gradient(180deg, #f4e6cf, var(--paper));
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 40px 0 72px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 3px solid var(--line);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      padding: 34px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 5px 12px;
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(34px, 5vw, 64px);
+      letter-spacing: -0.05em;
+    }
+
+    h2 {
+      margin-bottom: 16px;
+      font-size: clamp(26px, 3vw, 40px);
+      letter-spacing: -0.03em;
+    }
+
+    h3 {
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    p {
+      margin: 10px 0 0;
+    }
+
+    .lead {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .hero-art {
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    .section {
+      margin-top: 32px;
+      padding: 28px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .mini-card {
+      position: relative;
+      padding: 18px;
+      border: 2px solid var(--line);
+      border-radius: 20px;
+      background: #fffdf7;
+      min-height: 126px;
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .mini-card span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tag {
+      display: inline-block;
+      margin: 0 8px 8px 0;
+      padding: 6px 10px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .tag.green { background: #dff4df; }
+    .tag.enemy { background: #ffd9d2; }
+    .tag.neutral { background: #f1e2c7; }
+    .tag.lock { background: #e8e5df; }
+    .tag.direct { background: #d6edff; }
+
+    .state-row {
+      display: grid;
+      grid-template-columns: 190px 1fr 1fr;
+      gap: 12px;
+      align-items: stretch;
+      padding: 12px 0;
+      border-bottom: 2px dashed rgba(42, 33, 27, .25);
+    }
+
+    .state-row:last-child {
+      border-bottom: 0;
+    }
+
+    .state-title {
+      font-weight: 900;
+    }
+
+    .swatch {
+      height: 18px;
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      margin: 0 0 8px;
+    }
+
+    .swatch.ally { background: linear-gradient(90deg, var(--green), var(--blue)); }
+    .swatch.neutral { background: linear-gradient(90deg, #d5b57e, #8c826f); }
+    .swatch.enemy { background: linear-gradient(90deg, var(--enemy), var(--enemy-dark)); }
+    .swatch.locked { background: linear-gradient(90deg, #514f4b, #b0aaa0); }
+
+    .asset-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border: 3px solid var(--line);
+      border-radius: 18px;
+      background: #fffdf7;
+    }
+
+    .asset-table th,
+    .asset-table td {
+      padding: 14px;
+      border-bottom: 2px solid rgba(42, 33, 27, .18);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .asset-table th {
+      background: #f0d9ae;
+      font-size: 14px;
+    }
+
+    .asset-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .callout {
+      margin-top: 16px;
+      padding: 18px;
+      border: 3px solid var(--line);
+      border-radius: 20px;
+      background: #fff2c8;
+      font-weight: 800;
+    }
+
+    .caption {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .building-card {
+      padding: 16px;
+      border: 2px solid var(--line);
+      border-radius: 20px;
+      background: #fffdf7;
+    }
+
+    .building-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .footer {
+      margin-top: 30px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .grid.two,
+      .grid.three,
+      .grid.four {
+        grid-template-columns: 1fr;
+      }
+
+      .state-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="hero-copy panel">
+        <span class="eyebrow">DOBE / X 玩法 / 美术预留规格</span>
+        <h1>建筑换色与解锁状态美术预留方案</h1>
+        <p class="lead">目标不是锁死具体渐进流程，而是让建筑模型从制作阶段就支持阵营换色、区块解锁、直辖差异和交互状态切换。</p>
+        <div style="margin-top: 20px;">
+          <span class="tag green">我方</span>
+          <span class="tag neutral">中立</span>
+          <span class="tag enemy">敌方</span>
+          <span class="tag lock">未解锁</span>
+          <span class="tag direct">我直辖</span>
+        </div>
+      </div>
+      <div class="hero-art panel">
+        <svg viewBox="0 0 720 500" role="img" aria-label="城镇建筑状态示意">
+          <defs>
+            <filter id="rough">
+              <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" result="noise"/>
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2"/>
+            </filter>
+            <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#f8dba3"/>
+              <stop offset="100%" stop-color="#f7efe1"/>
+            </linearGradient>
+          </defs>
+          <rect width="720" height="500" rx="24" fill="url(#sky)"/>
+          <path d="M0 385 C120 335 220 410 360 370 C470 338 570 350 720 315 L720 500 L0 500 Z" fill="#d8c19b"/>
+          <path d="M52 430 C180 380 320 440 446 392 C548 354 632 368 700 336" fill="none" stroke="#2a211b" stroke-width="18" stroke-linecap="round" opacity=".18"/>
+
+          <g filter="url(#rough)" transform="translate(52 150)">
+            <rect x="0" y="100" width="150" height="150" rx="12" fill="#e7d0a5" stroke="#2a211b" stroke-width="5"/>
+            <path d="M-10 102 L75 30 L160 102 Z" fill="#948778" stroke="#2a211b" stroke-width="5"/>
+            <rect x="28" y="144" width="92" height="28" rx="6" fill="#b49363" stroke="#2a211b" stroke-width="4"/>
+            <rect x="48" y="190" width="40" height="60" fill="#6d5d4f" stroke="#2a211b" stroke-width="4"/>
+            <text x="75" y="164" text-anchor="middle" font-size="16" font-weight="900" fill="#2a211b">中立店铺</text>
+          </g>
+
+          <g filter="url(#rough)" transform="translate(292 115)">
+            <rect x="0" y="130" width="155" height="170" rx="12" fill="#d8f0df" stroke="#2a211b" stroke-width="5"/>
+            <rect x="14" y="118" width="128" height="30" rx="8" fill="#2f9f73" stroke="#2a211b" stroke-width="5"/>
+            <rect x="20" y="60" width="88" height="62" fill="#2d88c8" stroke="#2a211b" stroke-width="5"/>
+            <path d="M108 60 L145 80 L108 100 Z" fill="#2f9f73" stroke="#2a211b" stroke-width="5"/>
+            <rect x="42" y="190" width="56" height="110" fill="#16634a" stroke="#2a211b" stroke-width="4"/>
+            <path d="M22 164 H135" stroke="#f7fff7" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="122" cy="238" r="18" fill="#f3c95b" stroke="#2a211b" stroke-width="4"/>
+            <text x="78" y="140" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">我方据点</text>
+          </g>
+
+          <g filter="url(#rough)" transform="translate(520 128)">
+            <rect x="0" y="120" width="145" height="165" rx="12" fill="#3d2927" stroke="#2a211b" stroke-width="5"/>
+            <path d="M-8 124 L68 48 L154 124 Z" fill="#c84432" stroke="#2a211b" stroke-width="5"/>
+            <rect x="18" y="160" width="108" height="28" rx="6" fill="#51231f" stroke="#2a211b" stroke-width="4"/>
+            <path d="M18 208 L132 250" stroke="#ffb13b" stroke-width="9" stroke-linecap="round"/>
+            <path d="M25 250 L125 210" stroke="#ffb13b" stroke-width="9" stroke-linecap="round"/>
+            <rect x="42" y="218" width="50" height="67" fill="#1f1715" stroke="#2a211b" stroke-width="4"/>
+            <path d="M-20 288 L160 258" stroke="#2a211b" stroke-width="14" stroke-linecap="round"/>
+            <text x="72" y="181" text-anchor="middle" font-size="16" font-weight="900" fill="#ffd8cf">敌占</text>
+          </g>
+
+          <g transform="translate(28 34)">
+            <rect width="230" height="74" rx="18" fill="#fff9ed" stroke="#2a211b" stroke-width="4"/>
+            <text x="18" y="30" font-size="16" font-weight="900" fill="#2a211b">状态层叠加：</text>
+            <text x="18" y="56" font-size="14" fill="#796b5d">区块 / 阵营 / 管辖 / 交互</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="section panel">
+      <h2>四层状态，不互相绑定</h2>
+      <div class="grid four">
+        <div class="mini-card">
+          <strong>1. 区块解锁层</strong>
+          <span>优先判断区域是否开放。未解锁时可用灰雾、路障、低饱和压住其他状态。</span>
+        </div>
+        <div class="mini-card">
+          <strong>2. 阵营占有层</strong>
+          <span>回答建筑属于谁：我方、中立、敌方。主要负责换色、旗帜、涂鸦和空间归属。</span>
+        </div>
+        <div class="mini-card">
+          <strong>3. 管辖归属层</strong>
+          <span>解决“我方但不是我的”和“我方且我直辖”的差异，表现玩家资产感。</span>
+        </div>
+        <div class="mini-card">
+          <strong>4. 交互权限层</strong>
+          <span>回答当前能不能处理：未解锁、可预览、可处理、已处理。</span>
+        </div>
+      </div>
+      <div class="callout">制作要求：建筑应按“基础模型 + 状态层挂件”准备，不要把某一种剧情状态焊死在模型里。</div>
+    </section>
+
+    <section class="section panel">
+      <h2>阵营换色方案</h2>
+      <div class="grid three">
+        <div class="building-card">
+          <div class="swatch ally"></div>
+          <h3>我方阵营</h3>
+          <svg viewBox="0 0 320 220" role="img" aria-label="我方建筑示意">
+            <rect width="320" height="220" rx="18" fill="#e8f8ec"/>
+            <rect x="58" y="80" width="200" height="104" rx="10" fill="#d8f0df" stroke="#2a211b" stroke-width="5"/>
+            <rect x="75" y="63" width="170" height="34" rx="8" fill="#2f9f73" stroke="#2a211b" stroke-width="5"/>
+            <path d="M82 58 L82 20 M84 22 L135 45 L84 65" fill="#2d88c8" stroke="#2a211b" stroke-width="5"/>
+            <path d="M86 118 H232" stroke="#f7fff7" stroke-width="8" stroke-linecap="round"/>
+            <rect x="130" y="130" width="52" height="54" fill="#16634a" stroke="#2a211b" stroke-width="4"/>
+            <circle cx="220" cy="164" r="18" fill="#2d88c8" stroke="#2a211b" stroke-width="4"/>
+            <text x="160" y="86" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">ALLY</text>
+          </svg>
+          <p class="caption">帮派旗帜、蓝绿/白色灯带、干净招牌、我方车辆与 NPC。</p>
+        </div>
+        <div class="building-card">
+          <div class="swatch neutral"></div>
+          <h3>中立阵营</h3>
+          <svg viewBox="0 0 320 220" role="img" aria-label="中立建筑示意">
+            <rect width="320" height="220" rx="18" fill="#f2e1c4"/>
+            <rect x="58" y="86" width="200" height="98" rx="10" fill="#ddc39a" stroke="#2a211b" stroke-width="5"/>
+            <path d="M48 88 L160 32 L270 88 Z" fill="#8c826f" stroke="#2a211b" stroke-width="5"/>
+            <rect x="90" y="120" width="140" height="26" rx="7" fill="#b49363" stroke="#2a211b" stroke-width="4"/>
+            <rect x="132" y="148" width="48" height="36" fill="#6d5d4f" stroke="#2a211b" stroke-width="4"/>
+            <circle cx="80" cy="165" r="12" fill="#f3c95b" stroke="#2a211b" stroke-width="4"/>
+            <text x="160" y="140" text-anchor="middle" font-size="16" font-weight="900" fill="#2a211b">STORE</text>
+          </svg>
+          <p class="caption">普通城镇色、生活化物件、自然光，不出现明确帮派或敌方标识。</p>
+        </div>
+        <div class="building-card">
+          <div class="swatch enemy"></div>
+          <h3>敌方阵营</h3>
+          <svg viewBox="0 0 320 220" role="img" aria-label="敌方建筑示意">
+            <rect width="320" height="220" rx="18" fill="#f1d6cf"/>
+            <rect x="58" y="82" width="200" height="104" rx="10" fill="#3b2927" stroke="#2a211b" stroke-width="5"/>
+            <path d="M48 84 L160 28 L270 84 Z" fill="#c84432" stroke="#2a211b" stroke-width="5"/>
+            <path d="M78 124 L244 166" stroke="#ffb13b" stroke-width="9" stroke-linecap="round"/>
+            <path d="M84 168 L238 118" stroke="#ffb13b" stroke-width="9" stroke-linecap="round"/>
+            <rect x="128" y="135" width="58" height="51" fill="#1f1715" stroke="#2a211b" stroke-width="4"/>
+            <path d="M42 190 L276 170" stroke="#2a211b" stroke-width="13" stroke-linecap="round"/>
+            <text x="160" y="70" text-anchor="middle" font-size="17" font-weight="900" fill="#ffd8cf">ENEMY</text>
+          </svg>
+          <p class="caption">红橙黑灯光、敌方旗帜、涂鸦、路障、岗哨和压迫感。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section panel">
+      <h2>解锁与直辖差异</h2>
+      <div class="state-row">
+        <div class="state-title">区块未解锁</div>
+        <div>整体低饱和、灰雾、道路封锁、建筑细节弱化。</div>
+        <div><span class="tag lock">灰雾</span><span class="tag lock">封锁线</span><span class="tag lock">远景轮廓</span></div>
+      </div>
+      <div class="state-row">
+        <div class="state-title">我方非直辖</div>
+        <div>属于我方，但不是玩家资产。保留我方基础色，但灯光较弱，无玩家专属标识。</div>
+        <div><span class="tag green">我方基础旗</span><span class="tag lock">灯带弱亮</span><span class="tag lock">入口弱化</span></div>
+      </div>
+      <div class="state-row">
+        <div class="state-title">我方直辖</div>
+        <div>玩家接手后的资产。灯带完整点亮，出现玩家 patch、铭牌、车辆和经营物件。</div>
+        <div><span class="tag direct">玩家铭牌</span><span class="tag green">灯带强亮</span><span class="tag direct">经营物件</span></div>
+      </div>
+      <div class="state-row">
+        <div class="state-title">可处理</div>
+        <div>当前可以接手、夺回或启用。入口高亮、任务图标、NPC 呼叫或可点击按钮出现。</div>
+        <div><span class="tag direct">任务图标</span><span class="tag green">入口高亮</span><span class="tag neutral">NPC 呼叫</span></div>
+      </div>
+    </section>
+
+    <section class="section panel">
+      <h2>模型挂件预留清单</h2>
+      <table class="asset-table">
+        <thead>
+          <tr>
+            <th>部件</th>
+            <th>用途</th>
+            <th>状态切换</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>主体材质色</td>
+            <td>表现建筑基础阵营氛围</td>
+            <td>我方 / 中立 / 敌方 / 未解锁暗化</td>
+          </tr>
+          <tr>
+            <td>门头灯带</td>
+            <td>表现开放、可处理、直辖程度</td>
+            <td>关闭 / 弱亮 / 强亮 / 阵营色</td>
+          </tr>
+          <tr>
+            <td>旗帜挂点</td>
+            <td>表现阵营归属与玩家直辖</td>
+            <td>无旗 / 我方旗 / 敌方旗 / 玩家专属旗</td>
+          </tr>
+          <tr>
+            <td>墙面涂鸦层</td>
+            <td>表现敌占或冲突痕迹</td>
+            <td>无 / 敌方涂鸦 / 我方覆盖涂装</td>
+          </tr>
+          <tr>
+            <td>招牌替换层</td>
+            <td>表现接手和直辖</td>
+            <td>普通招牌 / 我方招牌 / 玩家直辖招牌</td>
+          </tr>
+          <tr>
+            <td>门口阻挡物</td>
+            <td>表现未解锁或敌占</td>
+            <td>无 / 路障 / 封锁线 / 废车 / 铁丝网</td>
+          </tr>
+          <tr>
+            <td>入口图标挂点</td>
+            <td>表现交互权限</td>
+            <td>锁定 / 可预览 / 可处理 / 可管理</td>
+          </tr>
+          <tr>
+            <td>NPC 与车辆点位</td>
+            <td>表现归属和运营状态</td>
+            <td>中立 NPC / 敌方 NPC / 我方 NPC / 玩家车辆</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout">美术指导需要在建筑规格中标注：哪些部件是常驻，哪些部件是状态开关，哪些部件只在直辖或可处理状态出现。</div>
+    </section>
+
+    <section class="section panel">
+      <h2>推荐组合示例</h2>
+      <div class="grid two">
+        <div class="mini-card">
+          <strong>我方阵营 + 非我直辖 + 可处理</strong>
+          <span>我方基础色保持，入口灯光增强，出现接手图标或 NPC 呼叫；玩家专属标识仍不出现。</span>
+        </div>
+        <div class="mini-card">
+          <strong>我方阵营 + 我直辖 + 已处理</strong>
+          <span>玩家专属旗帜、patch、铭牌出现，灯带完整点亮，玩家车辆和经营物件入驻。</span>
+        </div>
+        <div class="mini-card">
+          <strong>敌方阵营 + 未解锁</strong>
+          <span>敌方色弱显示，但受区块锁定影响整体压暗，可作为远期威胁预告。</span>
+        </div>
+        <div class="mini-card">
+          <strong>敌方阵营 + 可处理</strong>
+          <span>敌方旗帜、涂鸦、路障完整显示，入口出现目标高亮或冲突提示，处理后切换到我方状态。</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section panel">
+      <h2>最终落地结论</h2>
+      <p>本方案确认的是建筑系统的美术表达能力，而不是具体渐进流程。后续无论采用“职位晋升后接手我方建筑”，还是“职位晋升后解锁敌占建筑并夺回”，都可以用同一套状态挂件组合完成。</p>
+      <p>关键落点：区块解锁、阵营换色、非直辖/直辖差异、交互权限提示，都必须在模型制作阶段预留空间。</p>
+    </section>
+
+    <div class="footer">Local showcase generated for dobe design review · 2026-07-07</div>
+  </main>
+</body>
+</html>

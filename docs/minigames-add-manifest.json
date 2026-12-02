@@ -1,0 +1,11 @@
+{
+  "changes": [
+    {"id":"doxcnlb2jgP9Y4rsOOVxxRylwv0","pattern":"（一）改车主参考：Biker Garage — 摩托车引擎拆出与装回","replacement":"（一）改车参考1/3：Biker Garage — 摩托车引擎拆出与装回"},
+    {"id":"doxcnrk1qNsgLlydbaXiMXeu6Tg","pattern":"（二）拆车主参考：Car Disassembly 3D — 四轮Hot Rod逐层拆解","replacement":"（四）拆车参考1/3：Car Disassembly 3D — 四轮Hot Rod逐层拆解"},
+    {"id":"doxcn9kAPgkuDK6UmAHQFJ210Ic","pattern":"（三）射击击毁参考：GTA V — 枪击停放汽车，车辆原地爆炸","replacement":"（七）射击参考1/3：GTA V — 枪击停放汽车，车辆原地爆炸"},
+    {"id":"doxcnHp3CYE73VADDSmPyk1tHci","pattern":"（四）射击过程补充：Disassembly 3D — 原地枪击四轮车，车体连续掉件","replacement":"（八）射击参考2/3：Disassembly 3D — 原地枪击四轮车，车体连续掉件"},
+    {"id":"doxcnIRMDa8iofvDyZ1S7iXMnCd","pattern":"阅读顺序：先看（一）的摩托引擎拆装、（二）的四轮车拆解，再看（三）的停放车击毁与（四）的连续受击掉件。前三项为玩家实录，第四项为官方预告中的指定车辆片段。图片为实抽关键帧，均标原视频时间；长流程按阶段取帧，不把跨时间截图说成无间断动作。","replacement":"阅读顺序：改车（一）至（三），分别看摩托引擎拆装、汽车氮气安装、汽车整机更换；拆车（四）至（六），分别看整车层级、摩托局部拆件、车壳拆解与切割；射击（七）至（九），分别看原地击毁、连续掉件、任务提示到爆炸兑现。每类3项，共9项；第（八）项为官方预告中的指定车辆片段，其余为玩家实录。图片为实抽关键帧，均标原视频时间；长流程按阶段取帧，不把跨时间截图说成无间断动作。"},
+    {"id":"doxcnx5kic9WQcNFl5G7YpHwImf","pattern":"与下一项Disassembly 3D是不同产品。","replacement":"与射击参考中的Disassembly 3D是不同产品。"},
+    {"id":"doxcnIPu1phdrje3JsKOAcxEz8f","pattern":"氮气部分目前只可借对位反馈，尚无通过核验的摩托氮气安装实录，不用其他维修镜头冒充。","replacement":"本项的氮气部分只可借对位反馈；汽车氮气安装实录见改车参考2，目前仍未找到通过核验的摩托氮气安装实录，不用其他维修镜头冒充。"}
+  ]
+}

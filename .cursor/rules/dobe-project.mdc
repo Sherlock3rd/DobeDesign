@@ -1,0 +1,12 @@
+---
+description: dobe workbench canonical rule entry
+alwaysApply: true
+---
+
+# dobe Rule Entry
+
+- Always reply in Simplified Chinese and start responses with `you majesty`.
+- Treat `rules/rules.md` as the only canonical project rule source.
+- Before starting tasks, read `rules/rules.md`, `session/session.md`, and `mistakes/README.md`.
+- This workbench is mainly for dobe CP design, design evidence, knowledge base maintenance, and core pillar tracking.
+- Do not maintain separate project rules in this Cursor rule file; update `rules/rules.md` instead.
